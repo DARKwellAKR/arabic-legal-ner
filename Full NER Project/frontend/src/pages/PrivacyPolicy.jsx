@@ -1,0 +1,51 @@
+import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
+import { FiShield } from 'react-icons/fi';
+import { useEffect } from 'react';
+
+const PrivacyPolicy = () => {
+    const { t, i18n } = useTranslation();
+    const isRtl = i18n.language === 'ar';
+
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
+
+    return (
+        <div className="min-h-screen bg-slate-950 py-12 md:py-24 px-4 sm:px-6 lg:px-16" dir={isRtl ? 'rtl' : 'ltr'}>
+            <div className="container mx-auto max-w-4xl">
+                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-14 shadow-xl">
+                    <div className="flex items-center gap-4 mb-8">
+                        <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-xl flex items-center justify-center">
+                            <FiShield className="text-2xl text-amber-500" />
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-bold text-white font-serif">{t('footer.privacy') || 'سياسة الخصوصية'}</h1>
+                    </div>
+                    
+                    <div className="space-y-8 text-slate-300 leading-relaxed text-sm md:text-base">
+                        <section>
+                            <h2 className="text-xl font-bold text-white mb-4">1. جمع البيانات واستخدامها</h2>
+                            <p>
+                                في منصة NER القانوني، خصوصيتك هي أولويتنا. يتم استخدام الوثائق والنصوص المرفوعة حصرياً لغرض استخراج الكيانات ولا يتم مشاركتها مع أطراف ثالثة أو استخدامها لتدريب قواعد بيانات عامة دون موافقتك.
+                            </p>
+                        </section>
+                        <section>
+                            <h2 className="text-xl font-bold text-white mb-4">2. التشفير والأمان</h2>
+                            <p>
+                                نطبق بروتوكولات أمان متطورة (SSL/TLS) لتشفير بياناتك أثناء التراسل. جميع البيانات المخزنة لدينا تحظى بحماية على مستوى البنية التحتية لتجنب أي وصول غير مصرح به.
+                            </p>
+                        </section>
+                        <section>
+                            <h2 className="text-xl font-bold text-white mb-4">3. سجلات النظام وملفات تعريف الارتباط</h2>
+                            <p>
+                                نستخدم ملفات تعريف الارتباط الأساسية (Cookies) فقط للحفاظ على استمرار الجلسة وتفضيلات اللغة، ولا نستخدم أي أدوات تتبع لأغراض إعلانية.
+                            </p>
+                        </section>
+                    </div>
+                </motion.div>
+            </div>
+        </div>
+    );
+};
+
+export default PrivacyPolicy;

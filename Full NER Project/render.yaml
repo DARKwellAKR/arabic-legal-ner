@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ner-arabic-backend
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: "5000"
+      - key: MONGODB_URI
+        sync: false # User needs to paste their connection string in Render Dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: "7d"
+      - key: JWT_COOKIE_EXPIRE
+        value: "7"
+      - key: CORS_ORIGIN
+        sync: false # Set to Vercel production URL in Render Dashboard
+      - key: NER_SERVICE_URL
+        sync: false # Set to Hugging Face Spaces production URL (e.g., https://username-ner-arabic.hf.space)
